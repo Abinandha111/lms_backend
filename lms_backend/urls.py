@@ -28,6 +28,8 @@ from module_management.views import ModuleCreateView,ModuleRetieveUpdateDelete
 from lesson_management.views import LessonCreateView
 from lesson_management.views import LessonRetriveUpdateDestroyView
 
+from enrollment_management.views import EnrollmentListView,EnrollmentCreateView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -36,9 +38,7 @@ urlpatterns = [
     #Trainer profile
     path('trainer/profile/',TrainerProfileRetrieveUpdateView.as_view()),
 
-    #student
-    path('student/signup/',StudentSignUpView.as_view()),
-    path('student/profile/',StudentProfileRetrieveUpdateView.as_view()),
+    
 
     #token
     path('token/',ObtainAuthToken.as_view()),
@@ -51,8 +51,20 @@ urlpatterns = [
     path('course/<int:pk>/module/',ModuleCreateView.as_view()),
     path('module/<int:pk>/',ModuleRetieveUpdateDelete.as_view()),
 
+    
+
     # lesson
     path("module/<int:pk>/lesson/",LessonCreateView.as_view()),
     path("lesson/<int:pk>/",LessonRetriveUpdateDestroyView.as_view()),
+
+    #student
+    path('student/signup/',StudentSignUpView.as_view()),
+    path('student/profile/',StudentProfileRetrieveUpdateView.as_view()),
+
+    # enrollment
+    path('enrollments/',EnrollmentListView.as_view()),
+    path('course/<int:pk>/enrollment/',EnrollmentCreateView.as_view()),
+
+
 
 ]

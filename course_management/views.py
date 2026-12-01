@@ -27,12 +27,15 @@ class CourseListCreateView(ListAPIView,CreateAPIView):
 
 class CourseRetrieveUpdateDeleteView(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
 
-    queryset = Course.objects.all()
+    # queryset = Course.objects.all()
 
     serializer_class = CourseSerializers
 
     authentication_classes = [authentication.TokenAuthentication]
     permission_classes = [IsOwner]
+
+    def get_object(self):
+        return Course.objects.filter(trainer=self.request.user)
 
 
     
